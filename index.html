@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>魔兽风云 - 棋子肉鸽</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+      overflow: hidden;
+    }
+    
+    #app {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    
+    canvas {
+      display: block;
+    }
+    
+    /* 加载界面 */
+    #loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 0.5s ease;
+    }
+    
+    #loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .loading-title {
+      font-size: 48px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 30px;
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    }
+    
+    .loading-bar {
+      width: 300px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .loading-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #ffd700, #ff8c00);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 4px;
+    }
+    
+    .loading-text {
+      margin-top: 20px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- 加载界面 -->
+    <div id="loading">
+      <div class="loading-title">⚔️ 魔兽风云</div>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loading-progress"></div>
+      </div>
+      <div class="loading-text" id="loading-text">初始化中...</div>
+    </div>
+    
+    <!-- 游戏画布 -->
+    <canvas id="game-canvas"></canvas>
+  </div>
+  
+  <script type="module" src="src/main.ts"></script>
+  <script>
+    // 模块加载失败时的兜底
+    setTimeout(function() {
+      var loading = document.getElementById('loading');
+      var canvas = document.getElementById('game-canvas');
+      var loadingHidden = loading && loading.classList.contains('hidden');
+      var canvasReady = canvas && canvas.width > 0;
+      
+      if (!loadingHidden) {
+        // loading 还没隐藏，游戏可能卡住了
+        var info = document.createElement('div');
+        info.style.cssText = 'position:fixed;top:0;left:0;z-index:9999;color:#ff6b6b;padding:20px;font-size:14px;background:rgba(0,0,0,0.9);white-space:pre-wrap;max-width:80vw;';
+        info.textContent = '游戏加载可能卡住了。请按 F12 打开控制台查看错误。\n\n如看到此消息，请截图控制台错误并告知。';
+        document.body.appendChild(info);
+      }
+    }, 8000);
+  </script>
+</body>
+</html>

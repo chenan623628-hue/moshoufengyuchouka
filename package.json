@@ -1,0 +1,22 @@
+{
+  "name": "couka",
+  "version": "1.0.0",
+  "description": "魔兽风云 - 棋子肉鸽游戏",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "game",
+    "rogue",
+    "chess"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3"
+  }
+}
